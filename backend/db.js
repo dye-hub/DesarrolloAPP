@@ -1,3 +1,7 @@
+/**
+ * Archivo legacy para conexión a la base de datos PostgreSQL
+ * Utilizado por migraciones u otros scripts antiguos (CommonJS)
+ */
 const { Pool } = require('pg');
 require('dotenv').config();
 

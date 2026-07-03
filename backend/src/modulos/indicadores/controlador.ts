@@ -1,6 +1,14 @@
+/**
+ * Controlador de indicadores económicos — TypeScript
+ * DesarrolloAPP
+ */
 import { Request, Response } from 'express';
 import { pool } from '../../config/bd';
 
+/**
+ * Obtiene los indicadores económicos desde la base de datos
+ * GET /api/indicadores
+ */
 export const obtenerIndicadores = async (req: Request, res: Response) => {
   try {
     const consulta = `
