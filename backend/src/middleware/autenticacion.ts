@@ -28,7 +28,12 @@ export const verificarToken = (
   const token = encabezado.split(' ')[1];
 
   try {
-    const secreto  = process.env.JWT_SECRETO ?? '';
+    const secreto  = process.env.JWT_SECRETO;
+
+    if (!secreto) {
+      throw new Error('Configuración de seguridad incompleta: JWT_SECRETO no definido.');
+    }
+
     const decodificado = jwt.verify(token, secreto) as PayloadJwt;
     req.usuario = decodificado;
     next();
