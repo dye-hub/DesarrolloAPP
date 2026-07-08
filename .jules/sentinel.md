@@ -1,0 +1,4 @@
+## 2024-05-18 - [Hardcoded JWT Secret Fallback]
+**Vulnerability:** Found a hardcoded fallback for JWT secrets (`process.env.JWT_SECRETO ?? 'secreto-dev'`) in `backend/src/modulos/autenticacion/servicio.ts` and missing validation in middleware. Also, verify allowed falling back to empty string as secret if it wasn't set, which bypasses symmetric algorithms like HS256 to trivially forge JWTs.
+**Learning:** Default hardcoded fallbacks for security tokens (like `secreto-dev`) allow anyone with source code access to craft valid admin tokens in environments where secrets were mistakenly left unset.
+**Prevention:** Never use the `??` operator or `||` operator with fallback string for secrets. Always throw a startup or runtime error (`throw new Error('JWT_SECRETO is not set')`) if a cryptographic secret is missing to "fail securely".
