@@ -18,7 +18,7 @@ const esquemaRegistro = Joi.object({
   contrasena: Joi.string().min(8).max(72).required().messages({
     'string.min': 'La contraseña debe tener al menos 8 caracteres.',
   }),
-  rol:        Joi.string().valid('administrador', 'contador', 'auxiliar', 'cliente').default('contador'),
+  rol:        Joi.string().valid('contador', 'auxiliar', 'cliente').default('contador'),
 });
 
 const esquemaLogin = Joi.object({
