@@ -24,7 +24,7 @@ const esquemaRegistro = Joi.object({
     'any.required': 'La contraseña es obligatoria.',
   }),
   rol: Joi.string()
-    .valid('administrador', 'contador', 'auxiliar', 'cliente')
+    .valid('contador', 'auxiliar', 'cliente')
     .default('contador'),
 });
 

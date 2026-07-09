@@ -15,7 +15,7 @@ import { useAuth }     from '../../contextos/AuthContexto';
 import { MODULOS_PLATAFORMA, CATEGORIAS_MODULO } from '../../utilidades/modulos';
 import type { ModuloSidebar } from '../../tipos';
 
-const ICONOS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const ICONOS: Record<string, React.ComponentType<{ size?: number; className?: string; style?: React.CSSProperties }>> = {
   CalendarDays, Table2, Calculator, TrendingUp, GitCompareArrows,
   FileCode2, Users, BookOpen, MailCheck, Wand2, FileOutput,
   Search, ScanText, BadgeCheck, Kanban, Sparkles,
