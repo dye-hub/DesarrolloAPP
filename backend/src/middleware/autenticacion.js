@@ -21,7 +21,12 @@ const verificarToken = (req, res, next) => {
   const token = encabezado.split(' ')[1];
 
   try {
-    const decodificado = jwt.verify(token, process.env.JWT_SECRETO);
+    const secreto = process.env.JWT_SECRETO;
+    if (!secreto) {
+      console.error('CRITICAL: JWT_SECRETO environment variable is not defined.');
+      return res.status(500).json({ exito: false, mensaje: 'Error interno del servidor.' });
+    }
+    const decodificado = jwt.verify(token, secreto);
     req.usuario = decodificado;
     next();
   } catch (err) {
