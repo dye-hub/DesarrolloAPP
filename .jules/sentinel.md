@@ -1,0 +1,4 @@
+## 2024-07-10 - [CRITICAL] JWT Secret Fallback Vulnerability
+**Vulnerability:** The JWT authentication middleware and services (`backend/src/middleware/autenticacion.ts|js` and `backend/src/modulos/autenticacion/servicio.ts|js`) were falling back to weak hardcoded values (e.g., `'secreto-dev'`) or empty strings (`''`) when the `JWT_SECRETO` environment variable was missing. This would allow an attacker to forge JWT tokens trivially by signing them with these known/empty secrets.
+**Learning:** Default parameters or nullish coalescing operators (`??`) shouldn't be used to provide fallback secrets for cryptographic functions. The application must fail securely if critical configuration like cryptographic keys is missing.
+**Prevention:** Explicitly check for the existence of critical environment variables (like `JWT_SECRETO`) at runtime. If absent, log a critical error and halt the operation or service (fail-securely) rather than falling back to an insecure default.

@@ -29,7 +29,10 @@ const generarTokens = (
     empresaId: usuario.empresa_activa_id,
   };
 
-  const secreto         = process.env.JWT_SECRETO          ?? 'secreto-dev';
+  const secreto = process.env.JWT_SECRETO;
+  if (!secreto) {
+    throw new Error('CRITICAL: JWT_SECRETO environment variable is not defined.');
+  }
   const secretoRefresco = process.env.JWT_SECRETO_REFRESCO ?? secreto;
   const expiraEn        = process.env.JWT_EXPIRA_EN         ?? '8h';
 
@@ -127,7 +130,11 @@ export const iniciarSesion = async (
 export const refrescarToken = async (
   tokenRefresco: string
 ): Promise<RespuestaRefresco> => {
-  const secretoRefresco = process.env.JWT_SECRETO_REFRESCO ?? process.env.JWT_SECRETO ?? '';
+  const secretoBase = process.env.JWT_SECRETO;
+  if (!secretoBase) {
+    throw new Error('CRITICAL: JWT_SECRETO environment variable is not defined.');
+  }
+  const secretoRefresco = process.env.JWT_SECRETO_REFRESCO ?? secretoBase;
 
   let decodificado: { id: number };
   try {
