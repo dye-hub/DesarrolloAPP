@@ -2,7 +2,7 @@
  * Configuración del pool de conexiones a PostgreSQL (Google Cloud SQL)
  * Migrado a TypeScript — DesarrolloAPP
  */
-import { Pool, type QueryResult } from 'pg';
+import { Pool, type QueryResult, type QueryResultRow } from 'pg';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -52,7 +52,7 @@ export const probarConexion = async (): Promise<void> => {
  * @param texto  - Consulta SQL con parámetros ($1, $2, ...)
  * @param params - Array de valores para los parámetros
  */
-export const consultar = <T = Record<string, unknown>>(
+export const consultar = <T extends QueryResultRow = Record<string, unknown>>(
   texto:  string,
   params?: unknown[]
 ): Promise<QueryResult<T>> => pool.query<T>(texto, params);
