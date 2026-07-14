@@ -23,13 +23,19 @@ const generarTokens = (usuario) => {
     empresaId: usuario.empresa_activa_id || null,
   };
 
-  const tokenAcceso = jwt.sign(payload, process.env.JWT_SECRETO, {
+  const secreto = process.env.JWT_SECRETO;
+  if (!secreto) {
+    throw new Error('Configuración de servidor insegura: JWT_SECRETO no definido.');
+  }
+
+  const tokenAcceso = jwt.sign(payload, secreto, {
     expiresIn: process.env.JWT_EXPIRA_EN || '8h',
   });
 
+  const secretoRefresco = process.env.JWT_SECRETO_REFRESCO || secreto;
   const tokenRefresco = jwt.sign(
     { id: usuario.id },
-    process.env.JWT_SECRETO_REFRESCO || process.env.JWT_SECRETO,
+    secretoRefresco,
     { expiresIn: '30d' }
   );
 
@@ -121,10 +127,15 @@ const iniciarSesion = async (correo, contrasena) => {
  * @param {string} tokenRefresco
  */
 const refrescarToken = async (tokenRefresco) => {
+  const secretoRefresco = process.env.JWT_SECRETO_REFRESCO || process.env.JWT_SECRETO;
+  if (!secretoRefresco) {
+    throw new Error('Configuración de servidor insegura: JWT_SECRETO_REFRESCO no definido.');
+  }
+
   try {
     const decodificado = jwt.verify(
       tokenRefresco,
-      process.env.JWT_SECRETO_REFRESCO || process.env.JWT_SECRETO
+      secretoRefresco
     );
 
     const resultado = await consultar(

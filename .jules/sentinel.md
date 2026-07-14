@@ -1,0 +1,4 @@
+## 2025-03-08 - [Hardcoded JWT Secrets Fallback]
+**Vulnerability:** The application was silently falling back to hardcoded default JWT secrets (`'secreto-dev'`, `''`, or defaulting to `JWT_SECRETO` logic that could result in undefined behavior without failing) if environment variables were missing.
+**Learning:** This is a critical security vulnerability because if environment variables fail to load in production, an attacker could forge JWT tokens using the known fallback default string and gain complete administrative access to the system without detection.
+**Prevention:** Never use default fallback strings for cryptographic secrets. Explicitly check for the presence of the required environment variable (`process.env.JWT_SECRETO`) and intentionally throw a fatal error immediately if it is missing to prevent the application from running insecurely.
