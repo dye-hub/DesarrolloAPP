@@ -27,8 +27,12 @@ export const verificarToken = (
 
   const token = encabezado.split(' ')[1];
 
+  if (!process.env.JWT_SECRETO) {
+    throw new Error('JWT_SECRETO no está configurado en las variables de entorno.');
+  }
+
   try {
-    const secreto  = process.env.JWT_SECRETO ?? '';
+    const secreto  = process.env.JWT_SECRETO;
     const decodificado = jwt.verify(token, secreto) as PayloadJwt;
     req.usuario = decodificado;
     next();
