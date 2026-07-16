@@ -23,13 +23,18 @@ const generarTokens = (usuario) => {
     empresaId: usuario.empresa_activa_id || null,
   };
 
-  const tokenAcceso = jwt.sign(payload, process.env.JWT_SECRETO, {
+  const secreto = process.env.JWT_SECRETO;
+  if (!secreto) {
+    throw new Error('Falta la variable de entorno JWT_SECRETO');
+  }
+
+  const tokenAcceso = jwt.sign(payload, secreto, {
     expiresIn: process.env.JWT_EXPIRA_EN || '8h',
   });
 
   const tokenRefresco = jwt.sign(
     { id: usuario.id },
-    process.env.JWT_SECRETO_REFRESCO || process.env.JWT_SECRETO,
+    process.env.JWT_SECRETO_REFRESCO || secreto,
     { expiresIn: '30d' }
   );
 
@@ -122,9 +127,14 @@ const iniciarSesion = async (correo, contrasena) => {
  */
 const refrescarToken = async (tokenRefresco) => {
   try {
+    const secreto = process.env.JWT_SECRETO;
+    if (!secreto) {
+      throw new Error('Falta la variable de entorno JWT_SECRETO');
+    }
+
     const decodificado = jwt.verify(
       tokenRefresco,
-      process.env.JWT_SECRETO_REFRESCO || process.env.JWT_SECRETO
+      process.env.JWT_SECRETO_REFRESCO || secreto
     );
 
     const resultado = await consultar(

@@ -52,7 +52,9 @@ export const probarConexion = async (): Promise<void> => {
  * @param texto  - Consulta SQL con parámetros ($1, $2, ...)
  * @param params - Array de valores para los parámetros
  */
-export const consultar = <T = Record<string, unknown>>(
+import { type QueryResultRow } from 'pg';
+
+export const consultar = <T extends QueryResultRow = Record<string, unknown>>(
   texto:  string,
   params?: unknown[]
 ): Promise<QueryResult<T>> => pool.query<T>(texto, params);
