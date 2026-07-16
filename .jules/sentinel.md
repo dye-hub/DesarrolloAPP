@@ -1,0 +1,4 @@
+## 2023-10-27 - [CRITICAL] Fixed Hardcoded JWT Secret Vulnerability
+**Vulnerability:** The `JWT_SECRETO` environment variable had a hardcoded fallback (`'secreto-dev'`) in `backend/src/modulos/autenticacion/servicio.ts` and `backend/src/modulos/autenticacion/servicio.js`, and defaulted to an empty string in the authentication middleware. This could allow an attacker to sign their own valid tokens and bypass authentication entirely if the environment variable was missing.
+**Learning:** Defaulting sensitive configuration values to non-secure strings for development convenience can easily leak into production. Security-critical values must fail securely (e.g., crashing the application) rather than degrading silently.
+**Prevention:** Never provide fallback values for security secrets in application code. Require explicit configuration and throw an error or crash on startup if critical secrets are missing.
