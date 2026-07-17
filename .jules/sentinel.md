@@ -1,0 +1,4 @@
+## 2026-07-17 - [Hardcoded JWT Secret Default]
+**Vulnerability:** The application was using a hardcoded fallback value (`secreto-dev`) for `JWT_SECRETO` if the environment variable was not set, allowing an attacker to predict token signatures.
+**Learning:** Default fallbacks for critical security configuration variables (such as JWT secrets) can easily make their way into production, undermining the entire authentication mechanism.
+**Prevention:** Always ensure that required security configurations (e.g., environment variables) are validated at application startup. If they are missing, throw a fatal error rather than relying on insecure default values.

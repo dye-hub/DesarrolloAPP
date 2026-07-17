@@ -20,8 +20,16 @@ const verificarToken = (req, res, next) => {
 
   const token = encabezado.split(' ')[1];
 
+  const secreto = process.env.JWT_SECRETO;
+  if (!secreto) {
+    return res.status(500).json({
+      exito: false,
+      mensaje: 'Error de configuración del servidor: JWT_SECRETO no definido',
+    });
+  }
+
   try {
-    const decodificado = jwt.verify(token, process.env.JWT_SECRETO);
+    const decodificado = jwt.verify(token, secreto);
     req.usuario = decodificado;
     next();
   } catch (err) {
